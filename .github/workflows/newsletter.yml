@@ -35,7 +35,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: newsletter-${{ github.run_id }}
-          path: GeneratedReports/
+          path: |
+            GeneratedReports/
+            QualityReports/
           retention-days: 30
 
       - name: Configure AWS credentials
@@ -70,6 +72,8 @@ jobs:
           fi
           # Copy freshly generated reports into the 'latest' folder
           cp GeneratedReports/* NewGitActionsGeneratedNewsletter/
+          # Quality report sits beside its newsletter (it is kept out of the S3 upload above)
+          cp QualityReports/* NewGitActionsGeneratedNewsletter/ 2>/dev/null || true
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add NewGitActionsGeneratedNewsletter/ ArchivedGitActionsGeneratedNewsletter/ KnownEvents.json

@@ -1274,7 +1274,41 @@ def generate_newsletter_html(client, articles, template_path="TEMPLATE.html"):
 
     mapping = build_mapping(blocks, articles, provider_label, email=False)
 
-    return fill_template(template, mapping), blocks, provider_label
+    # `document` is returned so the quality check can verify the output against exactly what the model saw.
+    return fill_template(template, mapping), blocks, provider_label, document
+
+
+def qa_llm_call(system: str, user: str):
+    """One extra model call for the AI fact check in quality_check.py (same provider and model).
+
+    Returns (text, meta) where meta holds the model, token counts and estimated cost for the QA report."""
+    if LLM_PROVIDER == "openai":
+        resp = client.responses.create(
+            model=OPENAI_MODEL,
+            input=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+            max_output_tokens=OPENAI_MAX_TOKENS,
+        )
+        text, usage, model_used = resp.output_text, getattr(resp, "usage", None), resp.model
+        in_tok = getattr(usage, "input_tokens", None) if usage is not None else None
+        out_tok = getattr(usage, "output_tokens", None) if usage is not None else None
+    else:
+        resp = client.messages.create(
+            model=ANTHROPIC_MODEL,
+            max_tokens=ANTHROPIC_MAX_TOKENS,
+            system=system,
+            messages=[{"role": "user", "content": user}],
+        )
+        text, model_used = resp.content[0].text, resp.model
+        in_tok, out_tok = resp.usage.input_tokens, resp.usage.output_tokens
+    cost = None
+    if in_tok is not None and out_tok is not None:
+        for key, (in_rate, out_rate) in PRICING.items():
+            if key in model_used:
+                cost = in_tok * in_rate + out_tok * out_rate
+                print(f"   QA check cost (estimated): ${cost:.6f}")
+                break
+    meta = {"model": model_used, "input_tokens": in_tok, "output_tokens": out_tok, "cost_usd": cost}
+    return text, meta
 
 
 # ========================================================================================
@@ -1423,7 +1457,7 @@ if __name__ == "__main__":
         print("\n❌ No articles found!")
     else:
         # Step 2: Generate browser preview (also runs the AI call)
-        browser_html, ai_blocks, provider_label = generate_newsletter_html(
+        browser_html, ai_blocks, provider_label, ai_document = generate_newsletter_html(
             client, articles, template_path="TEMPLATE.html"
         )
 
@@ -1466,6 +1500,43 @@ if __name__ == "__main__":
         print(
             f"   Open the browser file to check layout; use the email file for sending."
         )
+
+        # Step 4: Quality check — repeats from last week, fact check, structure. Report only: it never
+        # changes or blocks the newsletter. NEWSBOT_QA=0 skips it; NEWSBOT_QA_LLM=0 skips just the AI call.
+        if os.environ.get("NEWSBOT_QA") != "0":
+            print("\n" + "=" * 70)
+            print("STEP 4: QUALITY CHECK")
+            print("=" * 70)
+            try:
+                from quality_check import run_quality_check
+
+                qa = run_quality_check(
+                    ai_blocks,
+                    ai_document,
+                    repo_dir=os.path.dirname(os.path.abspath(__file__)),
+                    edition_file=browser_file,
+                    rendered_html={"Browser preview": browser_html, "Outlook email": outlook_html},
+                    call_llm=qa_llm_call,
+                    max_age_days=MAX_ARTICLE_AGE_DAYS,
+                )
+                sev = [f["severity"] for f in qa["findings"]]
+                print(
+                    f"🔎 Quality: {qa['status']} — {sev.count('error')} errors, "
+                    f"{sev.count('warning')} warnings, {sev.count('info')} notes"
+                )
+                if qa["repeats"]:
+                    r = qa["repeats"]
+                    print(f"   Repeats: {r['repeated']}/{r['stories']} stories also ran in {r['previous_edition']}")
+                if qa.get("ai_check"):
+                    a = qa["ai_check"]
+                    cost = f"${a['cost_usd']:.4f}" if a.get("cost_usd") is not None else "cost unknown"
+                    print(f"   AI check: {a['model']} — {a['input_tokens']} in / {a['output_tokens']} out tokens, {cost}")
+                for f in qa["findings"]:
+                    if f["severity"] == "error":
+                        print(f"   ✗ {f['where']}: {f['message']}")
+                print(f"📋 Quality report  : QualityReports/{os.path.basename(qa['markdown_path'])}")
+            except Exception as e:
+                print(f"\n⚠️  Quality check failed to run (newsletter is unaffected): {e}")
 
         print("\n✅ SUCCESS!")
 
