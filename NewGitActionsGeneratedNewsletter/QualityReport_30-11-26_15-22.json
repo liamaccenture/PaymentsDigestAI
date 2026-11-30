@@ -1,0 +1,112 @@
+{
+ "edition": "PaymentsNewsReport_30-11-26_15-22.html",
+ "generated": "2026-11-30T15:22",
+ "status": "ATTENTION",
+ "repeats": {
+  "previous_edition": "PaymentsNewsReport_23-11-26_16-50.html",
+  "stories": 10,
+  "repeated": 1,
+  "pct": 10
+ },
+ "counts": {
+  "TOP_STORIES": 5,
+  "RESILIENCE": 3,
+  "MACRO": 2,
+  "KEY_NUMBERS": 4,
+  "QUICK_LINKS": 8,
+  "EVENTS": 4,
+  "TAKEAWAYS": 4
+ },
+ "ai_check": {
+  "model": "gpt-5.6-luna",
+  "input_tokens": 4032,
+  "output_tokens": 1151,
+  "cost_usd": 0.0021876
+ },
+ "findings": [
+  {
+   "check": "repeats",
+   "severity": "warning",
+   "where": "Top stories #2",
+   "message": "“Pay.UK backs modular architecture for future retail payments” repeats last week's story “Pay.UK publishes findings on future retail payments infrastructure”."
+  },
+  {
+   "check": "repeats",
+   "severity": "warning",
+   "where": "Key number #3",
+   "message": "Key number “42% Quarterly account-switching growth” was also a key number last week."
+  },
+  {
+   "check": "repeats",
+   "severity": "info",
+   "where": "Further reading #2",
+   "message": "“Pay.UK outlines evolution of Current Account Switch Service” was already in last week's edition."
+  },
+  {
+   "check": "repeats",
+   "severity": "info",
+   "where": "Further reading #6",
+   "message": "“UK regulators set quantum-cyber resilience practices” was already in last week's edition."
+  },
+  {
+   "check": "facts",
+   "severity": "info",
+   "where": "Top stories #2",
+   "message": "Story figure: “2027” is not in the linked article, but is in another source article."
+  },
+  {
+   "check": "facts",
+   "severity": "error",
+   "where": "Further reading #1",
+   "message": "Further-reading link links to https://www.bankofengland.co.uk/news/2026/november/payment-systems-memorandum-of-understanding, which is not in the source articles (possibly invented)."
+  },
+  {
+   "check": "facts",
+   "severity": "error",
+   "where": "Further reading #8",
+   "message": "Further-reading link links to https://news.google.com/rss/articles/CBMipgFBVV95cUxNczh3MFQ5bGlLbXVoRHEtZHJSZnVZWWw4ZHM1T2t5N2F0WUtna0xvN3pkQ3dYck1BLXJXaGNMc0F2WV9FRUZodnRIM1c4OW1WZV9IV1NoZ09HWDFsVi1CRG43SUdPUzhrdHVwNkd2ZE52aGUzLUl4QjVDLUlzOFJTdHhUUDNJRUxLVXZCWmxLaXU, which is not in the source articles (possibly invented)."
+  },
+  {
+   "check": "ai",
+   "severity": "warning",
+   "where": "Top stories #2",
+   "message": "Partly supported: The source confirms published consultation findings but does not support the modular architecture, phased transition or spring 2027 blueprint claims."
+  },
+  {
+   "check": "ai",
+   "severity": "warning",
+   "where": "Top stories #3",
+   "message": "Partly supported: The source supports adherence templates but does not identify the EPC or substantiate the broader SEPA-participant preparation claim."
+  },
+  {
+   "check": "ai",
+   "severity": "warning",
+   "where": "Top stories #5",
+   "message": "Partly supported: The source supports the TIPS–UPI pilot and direct-route benefits, but does not specifically support the claim about UK firms’ exposure."
+  },
+  {
+   "check": "ai",
+   "severity": "warning",
+   "where": "Resilience #2",
+   "message": "Partly supported: The source identifies a discussion paper on critical-third-party fees and cost recovery but provides no support for the BoE consultation or ecosystem cost-pass-through implications."
+  },
+  {
+   "check": "ai",
+   "severity": "warning",
+   "where": "Key number #2",
+   "message": "Partly supported: The source says the rise was nearly 400%, not exactly 400%."
+  },
+  {
+   "check": "ai",
+   "severity": "error",
+   "where": "Key number #4",
+   "message": "Claim not supported by the source: No source was provided."
+  },
+  {
+   "check": "repeats",
+   "severity": "info",
+   "where": "Top stories #2",
+   "message": "Repeat carries a genuine update since last week."
+  }
+ ]
+}
