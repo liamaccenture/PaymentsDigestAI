@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Newsletter Cadence Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a cadence decision for the payments team
+   IDEA annual-report data page: one finding, the numbers behind it
+   PICTURE paired bars: share of each edition the reader already saw, weekly vs fortnightly
+   COLOUR white / near-black ink, blue = weekly, vermilion-orange = fortnightly
+   TYPE Sofia Sans Condensed 800 + Instrument Sans
+   LAYOUT laptop: title + KPI column left, main chart right; phone: title, chart, KPIs */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141210);--ink:light-dark(#191919,#efefef);--mut:light-dark(#5e5e5e,#a3a3a3);--rule:light-dark(#e4e4e4,#2e2b28);--soft:light-dark(#f6f5f4,#1d1a18);--wk:light-dark(#257de0,#338ced);--fn:light-dark(#f47230,#e76624);--fnink:light-dark(#b8480f,#f08a55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Sofia Sans Condensed",Arial Narrow,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px);max-width:15ch}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:10px}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:17px;margin-top:16px;color:var(--ink)}
+.meta{color:var(--mut);font-size:14px;margin-top:10px}
+.top{display:grid;gap:40px;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 24px;margin-top:28px}
+.kpi b{display:block;font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:clamp(36px,4.4vw,50px);line-height:1;white-space:nowrap}
+.kpi span{display:block;font-size:14px;color:var(--mut);margin-top:6px}
+.kpi .wk{color:var(--wk)}.kpi .fn{color:var(--fnink)}
+.chart{border-top:2px solid var(--ink);padding-top:14px}
+.chart h3{font-size:17px;margin:0 0 4px;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin:8px 0 16px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.row{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--rule)}
+.row .d{font-size:14px;font-weight:600;padding-top:1px;white-space:nowrap}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:8px;height:16px;margin:2px 0}
+.bar .t{height:12px;border-radius:0 4px 4px 0;position:relative;cursor:default}
+.bar .t:hover{filter:brightness(1.1)}
+.bar em{font-style:normal;font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.axis{display:grid;grid-template-columns:62px minmax(0,1fr) 44px;gap:10px;font-size:13px;color:var(--mut);margin-top:6px}
+.axis div{display:flex;justify-content:space-between}
+.note{font-size:14px;color:var(--mut);margin-top:12px}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;max-width:260px;z-index:9}
+.alt{background:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mut)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hi td{font-weight:600}
+.strip{display:grid;grid-template-columns:minmax(0,1fr) repeat(9,30px);gap:0 4px;align-items:center;font-size:14px}
+.strip .h{font-size:12px;color:var(--mut);text-align:center;line-height:1.15;padding-bottom:6px}
+.strip .s{padding:6px 8px 6px 0;border-top:1px solid var(--rule)}
+.strip .c{height:100%;border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:center}
+.strip .c i{width:14px;height:14px;border-radius:50%;background:var(--wk)}
+.strip .c i.x{background:var(--fn)}
+.fix{border-left:4px solid var(--fn);padding:4px 0 4px 18px;margin-top:18px}
+code{font-size:14px;background:var(--soft);padding:1px 5px;border-radius:4px}
+.alt code{background:var(--bg)}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600}
+ul{margin:6px 0 0;padding-left:20px}li{margin:3px 0}
+@media(max-width:860px){.top,.two{grid-template-columns:minmax(0,1fr)}.top .chart{order:2}.top .kpiwrap{order:3}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.strip{grid-template-columns:minmax(0,1fr) repeat(9,20px);gap:0 2px;font-size:13px}.strip .c i{width:11px;height:11px}.strip .h{font-size:10px}.kpis{gap:18px}}
+</style>
+
+<section class="band"><div class="wrap top">
+  <div class="kpiwrap">
+    <h1>Sending fortnightly halves the stories readers have already seen</h1>
+    <p class="lede">We compared the 8 weekly editions that GitHub Actions generated from 12 Oct to 30 Nov 2026. A weekly reader got about <b id="k-wk2"></b> of each edition again from the week before. A fortnightly reader got <b id="k-fn2"></b> again. On a fortnightly cadence, almost everything in each issue is new to the reader.</p>
+    <div class="kpis">
+      <div class="kpi"><b class="wk" id="k-wk"></b><span>of each weekly edition repeats the week before</span></div>
+      <div class="kpi"><b class="fn" id="k-fn"></b><span>of each fortnightly edition repeats the issue before it</span></div>
+      <div class="kpi"><b id="k-rep"></b><span>stories ran in 2 or more editions. <span id="k-rep3"></span> ran for 3 weeks or more.</span></div>
+      <div class="kpi"><b id="k-dup"></b><span>repeated story slots a weekly reader sat through in 8 weeks, against <span id="k-dupf"></span> on a fortnightly cadence</span></div>
+    </div>
+    <p class="meta">Source: the newsletters archived in the PaymentsDigestAI repo (ArchivedGitActionsGeneratedNewsletter). Analysis run 30 Nov 2026.</p>
+  </div>
+  <div class="chart">
+    <h3>Share of each edition the reader had already seen in their previous issue</h3>
+    <div class="legend"><span><i style="background:var(--wk)"></i>Weekly reader: compared with last week</span><span><i style="background:var(--fn)"></i>Fortnightly reader: compared with 2 weeks ago</span></div>
+    <div id="bars"></div>
+    <div class="axis"><span></span><div><span>0%</span><span>10%</span><span>20%</span><span>30%</span><span>40%</span></div><span></span></div>
+    <p class="note">The 2 Nov drop happened because the prompt and sources were reworked on 27 Oct. Results were the same on both alternating fortnightly schedules.</p>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Stories stay in the feed for 2 to 4 weeks, so weekly editions repeat them</h2>
+  <p>Each RSS feed returns its latest 7 items, and the prompt accepts anything published in the last 30 days. A big story stays eligible for weeks, and the model picks it again. A dot shows each edition where a story appeared. <span style="color:var(--fnink);font-weight:600">Orange dots</span> show the editions a fortnightly reader on the 19 Oct schedule would get.</p>
+  <div class="scroll"><div class="strip" id="strip"></div></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Over 8 weeks, the reader's time is far better spent</h2>
+  <p>This table follows one reader through the 8 weeks. A story counts once per edition, even when it is also in Further Reading or a key-number card.</p>
+  <div class="scroll"><table id="sim"></table></div>
+  <div class="two" style="margin-top:28px">
+    <div>
+      <h2>The trade-off: skipped weeks are lost</h2>
+      <p>The bot builds each edition from the most recent news only, so the week that is not sent never reaches readers. If you send the existing weekly output every other week, a fortnightly reader gets only <b id="cov"></b> of the Top Stories produced in the period.</p>
+      <details><summary>Top Stories a fortnightly reader would have missed</summary><ul id="missed"></ul></details>
+    </div>
+    <div class="fix">
+      <h2>Fix: make the fortnightly run cover both weeks</h2>
+      <p>Two small config changes in <code>NewsBot.py</code> would let the fortnightly edition cover both weeks:</p>
+      <ul>
+        <li><code>articles_per_feed = 7</code> → <b>14</b>, so each feed brings in two weeks of items</li>
+        <li><code>MAX_ARTICLE_AGE_DAYS = 30</code> and the prompt's 30-day rule → <b>14</b>, which also stops stories from earlier issues coming back</li>
+        <li>Change the Actions schedule to every other Monday, so the weekly run that is not sent does not use API calls</li>
+      </ul>
+      <p>The edition keeps its 5 Top Stories. The difference is that the model picks the best 5 from two weeks of news, not one.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Content quality went up over the period</h2>
+  <p>Each edition now covers more distinct stories and sources than in October. These gains come from the pipeline changes on 27 Oct and 13 Nov, not from the cadence. They show that each edition now has enough substance to stand alone for a fortnight.</p>
+  <div class="scroll"><table id="q"></table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Method and caveats</h2>
+  <ul>
+    <li><b>Editions:</b> the last run on each Monday from 12 Oct to 30 Nov 2026 (8 editions). The 2 Oct run is used only as the issue before 12 Oct, and in the story timeline. Re-runs and test runs on the same day were left out.</li>
+    <li><b>Matching:</b> two items are the same story when their article links match after normalisation. For Google News redirect links (Mastercard and SWIFT) and reworded headlines, two items also match when their headline words overlap by 60% or more.</li>
+    <li><b>Units:</b> a "story" is each distinct article in Top Stories, Market &amp; Macro, Resilience, Further Reading or Key Numbers. Events and Takeaways are not included.</li>
+    <li><b>Fortnightly schedules:</b> both alternating schedules were tested: 12 Oct / 26 Oct / 9 Nov / 23 Nov, and 19 Oct / 2 Nov / 16 Nov / 30 Nov.</li>
+    <li><b>Limits:</b> the sample is small (8 weeks), and the prompt, model and sources changed twice during the period. Treat the figures as clear direction, not precise rates. A story can also come back with a real update, so not every repeat is wasted.</li>
+  </ul>
+</div></section>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+{
+const R = {"editions": [{"date": "2026-10-12", "items": 9, "stories": 8, "top": 5, "macro": 1, "risk": 3, "further": 8, "keynums": 4, "events": 6, "words": 818, "orgs": 5, "repeat_prev_pct": 11, "repeat_prev_n": 1, "story_repeat_prev_pct": 12, "story_repeat_n": 1, "new_ever": 8}, {"date": "2026-10-19", "items": 13, "stories": 10, "top": 5, "macro": 2, "risk": 3, "further": 8, "keynums": 4, "events": 6, "words": 834, "orgs": 7, "repeat_prev_pct": 23, "repeat_prev_n": 3, "story_repeat_prev_pct": 20, "story_repeat_n": 2, "new_ever": 10}, {"date": "2026-10-26", "items": 10, "stories": 9, "top": 5, "macro": 1, "risk": 3, "further": 8, "keynums": 4, "events": 4, "words": 760, "orgs": 5, "repeat_prev_pct": 30, "repeat_prev_n": 3, "story_repeat_prev_pct": 33, "story_repeat_n": 3, "new_ever": 6}, {"date": "2026-11-02", "items": 20, "stories": 10, "top": 5, "macro": 2, "risk": 3, "further": 7, "keynums": 4, "events": 4, "words": 837, "orgs": 9, "repeat_prev_pct": 5, "repeat_prev_n": 1, "story_repeat_prev_pct": 0, "story_repeat_n": 0, "new_ever": 18}, {"date": "2026-11-09", "items": 15, "stories": 8, "top": 4, "macro": 2, "risk": 2, "further": 7, "keynums": 4, "events": 4, "words": 689, "orgs": 7, "repeat_prev_pct": 27, "repeat_prev_n": 4, "story_repeat_prev_pct": 25, "story_repeat_n": 2, "new_ever": 10}, {"date": "2026-11-16", "items": 17, "stories": 10, "top": 5, "macro": 3, "risk": 2, "further": 7, "keynums": 4, "events": 7, "words": 909, "orgs": 10, "repeat_prev_pct": 29, "repeat_prev_n": 5, "story_repeat_prev_pct": 20, "story_repeat_n": 2, "new_ever": 12}, {"date": "2026-11-23", "items": 19, "stories": 10, "top": 5, "macro": 3, "risk": 2, "further": 7, "keynums": 4, "events": 5, "words": 865, "orgs": 11, "repeat_prev_pct": 21, "repeat_prev_n": 4, "story_repeat_prev_pct": 20, "story_repeat_n": 2, "new_ever": 15}, {"date": "2026-11-30", "items": 19, "stories": 11, "top": 5, "macro": 3, "risk": 3, "further": 7, "keynums": 4, "events": 5, "words": 979, "orgs": 10, "repeat_prev_pct": 16, "repeat_prev_n": 3, "story_repeat_prev_pct": 9, "story_repeat_n": 1, "new_ever": 16}], "weekly_pairs": [{"a": "2026-10-12", "b": "2026-10-19", "pct": 23.1, "n": 3, "tot": 13, "story_pct": 20.0}, {"a": "2026-10-19", "b": "2026-10-26", "pct": 30.0, "n": 3, "tot": 10, "story_pct": 33.3}, {"a": "2026-10-26", "b": "2026-11-02", "pct": 5.0, "n": 1, "tot": 20, "story_pct": 0.0}, {"a": "2026-11-02", "b": "2026-11-09", "pct": 26.7, "n": 4, "tot": 15, "story_pct": 25.0}, {"a": "2026-11-09", "b": "2026-11-16", "pct": 29.4, "n": 5, "tot": 17, "story_pct": 20.0}, {"a": "2026-11-16", "b": "2026-11-23", "pct": 21.1, "n": 4, "tot": 19, "story_pct": 20.0}, {"a": "2026-11-23", "b": "2026-11-30", "pct": 15.8, "n": 3, "tot": 19, "story_pct": 9.1}], "fortnight_pairs": [{"a": "2026-10-12", "b": "2026-10-26", "pct": 30.0, "n": 3, "tot": 10, "story_pct": 33.3}, {"a": "2026-10-19", "b": "2026-11-02", "pct": 5.0, "n": 1, "tot": 20, "story_pct": 0.0}, {"a": "2026-10-26", "b": "2026-11-09", "pct": 6.7, "n": 1, "tot": 15, "story_pct": 0.0}, {"a": "2026-11-02", "b": "2026-11-16", "pct": 5.9, "n": 1, "tot": 17, "story_pct": 0.0}, {"a": "2026-11-09", "b": "2026-11-23", "pct": 10.5, "n": 2, "tot": 19, "story_pct": 10.0}, {"a": "2026-11-16", "b": "2026-11-30", "pct": 5.3, "n": 1, "tot": 19, "story_pct": 9.1}], "avg_weekly_repeat": 21.6, "avg_fortnight_repeat": 10.6, "avg_weekly_story_repeat": 18.2, "avg_fortnight_story_repeat": 8.7, "sim": {"weekly": {"editions": 8, "items_read": 122, "unique": 96, "fresh_pct": 78.7, "coverage_pct": 100.0, "top_coverage_pct": 100.0, "dup_items": 26}, "fortnight_a": {"editions": 4, "items_read": 53, "unique": 47, "fresh_pct": 88.7, "coverage_pct": 49.0, "top_coverage_pct": 61.3, "dup_items": 6, "dates": ["2026-10-12", "2026-10-26", "2026-11-09", "2026-11-23"]}, "fortnight_b": {"editions": 4, "items_read": 69, "unique": 66, "fresh_pct": 95.7, "coverage_pct": 68.8, "top_coverage_pct": 67.7, "dup_items": 3, "dates": ["2026-10-19", "2026-11-02", "2026-11-16", "2026-11-30"]}}, "missed_top_a": ["Bank Sepah seeks administration as UK authorities trigger resolution process", "ECB plans TIPS–UPI pilot for euro–India instant payments", "ECB prepares digital euro pilot for second half of 2027", "ECB selects network providers for digital euro platform", "EPC develops SCARLET framework for wallet-based payment authentication", "EPC publishes Verification of Payee adherence pack", "FCA moves AI oversight from discussion into live supervision", "FSB finalises responsible-AI practices for financial institutions", "Mastercard links fiat and stablecoin payments through one API", "TrueLayer pilots UK agentic Pay by Bank with Papa Johns", "UK commits to statutory protection for face-to-face banking", "ePayments Systems enters special administration"], "missed_top_b": ["BoE responds on future retail payments infrastructure design", "ECB expands collateral eligibility to DLT-issued assets", "EU and UK banks face one-year T+1 readiness deadline", "FCA maps AI adoption across more than 200 financial organisations", "FCA restricts six firms over anti-money-laundering control concerns", "Fireblocks rejects reports of $2.5bn Visa acquisition talks", "Mastercard mandates offline payments across Europe from 2027", "TrueLayer raises $27m to scale European Pay by Bank", "Visa benchmark finds AI agents fail 43% of shopping tests", "Visa expands Agentic Ready across the acceptance ecosystem"], "top_total": 31, "unique_total": 96, "repeaters": [{"title": "European network view targets rising payment fraud", "count": 4, "dates": ["2026-10-02", "2026-10-12", "2026-10-19", "2026-10-26"], "sections": ["further", "keynum", "top"]}, {"title": "UK authorities simulate a global cloud services disruption", "count": 3, "dates": ["2026-10-12", "2026-10-19", "2026-10-26"], "sections": ["further", "risk", "top"]}, {"title": "1 Jan 2027 Basel 3.1 UK go-live Bank of England", "count": 3, "dates": ["2026-10-12", "2026-10-19", "2026-11-02"], "sections": ["keynum"]}, {"title": "Bank of England consults on tokenised collateral for central clearing", "count": 3, "dates": ["2026-11-02", "2026-11-09", "2026-11-16"], "sections": ["further", "top"]}, {"title": "Bank Rate rises to 4% in November decision", "count": 3, "dates": ["2026-11-09", "2026-11-16", "2026-11-23"], "sections": ["keynum", "macro"]}, {"title": "BoE weighs longer RTGS and CHAPS settlement hours", "count": 3, "dates": ["2026-11-09", "2026-11-16", "2026-11-23"], "sections": ["further", "top"]}, {"title": "Current-account switching reaches highest quarterly level since 2023", "count": 3, "dates": ["2026-11-16", "2026-11-23", "2026-11-30"], "sections": ["keynum", "macro"]}, {"title": "PSR will require broader payment fraud monitoring and information sharing", "count": 2, "dates": ["2026-10-12", "2026-10-26"], "sections": ["further", "risk"]}, {"title": "STEP2 DKK prepares November go-live", "count": 2, "dates": ["2026-10-19", "2026-10-26"], "sections": ["further", "keynum", "top"]}, {"title": "Regulators propose simplifying the Senior Manager and Certification Regime", "count": 2, "dates": ["2026-10-26", "2026-11-09"], "sections": ["further", "risk"]}, {"title": "BoE and FCA publish fourth UK financial-services AI survey", "count": 2, "dates": ["2026-10-26", "2026-11-02"], "sections": ["further", "top"]}, {"title": "EBA classifies USDC as the EU’s first significant e-money token", "count": 2, "dates": ["2026-11-02", "2026-11-09"], "sections": ["top"]}, {"title": "UK cryptoasset regulation and payments firms", "count": 2, "dates": ["2026-11-02", "2026-11-09"], "sections": ["further"]}, {"title": "Swift Compatible Application Profile 2026", "count": 2, "dates": ["2026-11-02", "2026-11-09"], "sections": ["further"]}, {"title": "FCA urges firms to prepare now for post-quantum cryptography", "count": 2, "dates": ["2026-11-09", "2026-11-16"], "sections": ["keynum", "risk"]}, {"title": "FCA launches quantum financial-crime experimentation group", "count": 2, "dates": ["2026-11-09", "2026-11-16"], "sections": ["further"]}, {"title": "FSB says cross-border payments progress remains gradual and uneven", "count": 2, "dates": ["2026-11-16", "2026-11-23"], "sections": ["top"]}, {"title": "Pay.UK publishes findings on future retail payments infrastructure", "count": 2, "dates": ["2026-11-23", "2026-11-30"], "sections": ["top"]}, {"title": "UK regulators publish quantum cyber-resilience practices", "count": 2, "dates": ["2026-11-23", "2026-11-30"], "sections": ["further", "risk"]}], "lifespan_dist": {"1": 88, "2": 12, "3": 6, "4": 1, "5": 0}, "timeline": [{"title": "European network view targets rising payment fraud", "dates": ["2026-10-02", "2026-10-12", "2026-10-19", "2026-10-26"]}, {"title": "UK authorities simulate a global cloud services disruption", "dates": ["2026-10-12", "2026-10-19", "2026-10-26"]}, {"title": "1 Jan 2027 Basel 3.1 UK go-live Bank of England", "dates": ["2026-10-12", "2026-10-19", "2026-11-02"]}, {"title": "Bank of England consults on tokenised collateral for central clearing", "dates": ["2026-11-02", "2026-11-09", "2026-11-16"]}, {"title": "Bank Rate rises to 4% in November decision", "dates": ["2026-11-09", "2026-11-16", "2026-11-23"]}, {"title": "BoE weighs longer RTGS and CHAPS settlement hours", "dates": ["2026-11-09", "2026-11-16", "2026-11-23"]}, {"title": "Current-account switching reaches highest quarterly level since 2023", "dates": ["2026-11-16", "2026-11-23", "2026-11-30"]}, {"title": "PSR will require broader payment fraud monitoring and information sharing", "dates": ["2026-10-12", "2026-10-26"]}, {"title": "STEP2 DKK prepares November go-live", "dates": ["2026-10-19", "2026-10-26"]}, {"title": "Regulators propose simplifying the Senior Manager and Certification Regime", "dates": ["2026-10-26", "2026-11-09"]}, {"title": "BoE and FCA publish fourth UK financial-services AI survey", "dates": ["2026-10-26", "2026-11-02"]}, {"title": "EBA classifies USDC as the EU’s first significant e-money token", "dates": ["2026-11-02", "2026-11-09"]}, {"title": "UK cryptoasset regulation and payments firms", "dates": ["2026-11-02", "2026-11-09"]}, {"title": "Swift Compatible Application Profile 2026", "dates": ["2026-11-02", "2026-11-09"]}], "all_dates": ["2026-10-02", "2026-10-12", "2026-10-19", "2026-10-26", "2026-11-02", "2026-11-09", "2026-11-16", "2026-11-23", "2026-11-30"], "keynum_repeats": [{"figure": "1 Jan 2027", "dates": ["2026-10-12", "2026-10-19", "2026-11-02"]}, {"figure": "€2.5bn EU/EEA payment", "dates": ["2026-10-12", "2026-10-19"]}, {"figure": "4% UK Bank", "dates": ["2026-11-16", "2026-11-23"]}], "keynum_weekly_repeat_pct": 9.4};
+const fmt = d => new Date(d + "T00:00:00").toLocaleDateString("en-GB", {day: "numeric", month: "short"});
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const S = R.sim, A = S.fortnight_a, B = S.fortnight_b;
+$("k-wk").textContent = Math.round(R.avg_weekly_repeat) + "%";
+$("k-fn").textContent = Math.round(R.avg_fortnight_repeat) + "%";
+$("k-wk2").textContent = "1 in 5 stories";
+$("k-fn2").textContent = "1 in 10";
+$("k-rep").textContent = R.repeaters.length;
+$("k-rep3").textContent = R.repeaters.filter(r => r.count >= 3).length;
+$("k-dup").textContent = S.weekly.dup_items;
+$("k-dupf").textContent = Math.min(A.dup_items, B.dup_items) + "–" + Math.max(A.dup_items, B.dup_items);
+
+const MAX = 40;
+const wk = Object.fromEntries(R.weekly_pairs.map(p => [p.b, p]));
+const fn = Object.fromEntries(R.fortnight_pairs.map(p => [p.b, p]));
+const bar = (p, col, lbl) => p ? `<div class="bar"><div class="t" style="width:${Math.max(p.pct / MAX * 100, 1)}%;background:${col}" data-tip="${esc(lbl)}: ${p.n} of ${p.tot} stories were in the ${esc(fmt(p.a))} edition"></div><em>${Math.round(p.pct)}%</em></div>` : `<div class="bar"><div></div><em style="color:var(--mut)">n/a</em></div>`;
+$("bars").innerHTML = Object.keys(wk).map(d => `<div class="row"><div class="d">${fmt(d)}</div><div>${bar(wk[d], "var(--wk)", "Weekly")}${bar(fn[d], "var(--fn)", "Fortnightly")}</div></div>`).join("");
+
+const tip = $("tip");
+document.addEventListener("mousemove", e => { const t = e.target.closest("[data-tip]"); if (!t) { tip.hidden = true; return; } tip.textContent = t.dataset.tip; tip.hidden = false; tip.style.left = Math.min(e.clientX + 12, innerWidth - 270) + "px"; tip.style.top = (e.clientY + 14) + "px"; });
+
+const dates = R.all_dates, bDates = new Set(B.dates);
+$("strip").innerHTML = `<div class="h" style="text-align:left">Story</div>` + dates.map(d => `<div class="h">${esc(fmt(d).replace(" ", "<br>"))}</div>`).join("").replace(/&lt;br&gt;/g, "<br>") +
+  R.timeline.map(t => `<div class="s">${esc(t.title)}</div>` + dates.map(d => `<div class="c">${t.dates.includes(d) ? `<i class="${bDates.has(d) ? "x" : ""}" title="${esc(fmt(d))}"></i>` : ""}</div>`).join("")).join("");
+
+const row = (name, s, hi) => `<tr class="${hi ? "hi" : ""}"><td>${name}</td><td class="n">${s.editions}</td><td class="n">${s.items_read}</td><td class="n">${s.unique}</td><td class="n">${s.dup_items}</td><td class="n">${s.fresh_pct}%</td><td class="n">${s.top_coverage_pct}%</td></tr>`;
+$("sim").innerHTML = `<thead><tr><th>Cadence</th><th class="n">Issues</th><th class="n">Stories read</th><th class="n">New stories</th><th class="n">Repeats</th><th class="n">New per issue</th><th class="n">Top Stories reached</th></tr></thead><tbody>` +
+  row("Weekly", S.weekly) + row("Fortnightly (from 12 Oct)", A, 1) + row("Fortnightly (from 19 Oct)", B, 1) + `</tbody>`;
+$("cov").textContent = Math.round(A.top_coverage_pct) + "–" + Math.round(B.top_coverage_pct) + "%";
+$("missed").innerHTML = `<li><b>Schedule from 12 Oct</b></li>` + R.missed_top_a.map(t => `<li>${esc(t)}</li>`).join("") + `<li style="margin-top:8px"><b>Schedule from 19 Oct</b></li>` + R.missed_top_b.map(t => `<li>${esc(t)}</li>`).join("");
+
+$("q").innerHTML = `<thead><tr><th>Edition</th><th class="n">Distinct stories</th><th class="n">Top</th><th class="n">Macro</th><th class="n">Resilience</th><th class="n">Sources</th><th class="n">Events</th><th class="n">Words</th><th class="n">Already seen last week</th></tr></thead><tbody>` +
+  R.editions.map(e => `<tr><td>${fmt(e.date)}</td><td class="n">${e.items}</td><td class="n">${e.top}</td><td class="n">${e.macro}</td><td class="n">${e.risk}</td><td class="n">${e.orgs}</td><td class="n">${e.events}</td><td class="n">${e.words}</td><td class="n">${e.repeat_prev_pct}%</td></tr>`).join("") + `</tbody>`;
+}
+</script>
+
+</html>
