@@ -1,0 +1,112 @@
+{
+ "edition": "PaymentsNewsReport_30-11-26_17-46.html",
+ "generated": "2026-11-30T17:46",
+ "status": "ATTENTION",
+ "repeats": {
+  "previous_edition": "PaymentsNewsReport_23-11-26_16-50.html",
+  "stories": 11,
+  "repeated": 3,
+  "pct": 27
+ },
+ "counts": {
+  "TOP_STORIES": 5,
+  "RESILIENCE": 3,
+  "MACRO": 3,
+  "KEY_NUMBERS": 4,
+  "QUICK_LINKS": 7,
+  "EVENTS": 3,
+  "TAKEAWAYS": 4
+ },
+ "ai_check": {
+  "model": "gpt-5.6-luna",
+  "input_tokens": 5025,
+  "output_tokens": 1080,
+  "cost_usd": 0.002301
+ },
+ "findings": [
+  {
+   "check": "repeats",
+   "severity": "warning",
+   "where": "Top stories #1",
+   "message": "“Pay.UK backs modular retail-payments architecture ahead of 2027 blueprint” repeats last week's story “Pay.UK publishes findings on future retail payments infrastructure”."
+  },
+  {
+   "check": "repeats",
+   "severity": "warning",
+   "where": "Top stories #3",
+   "message": "“UK regulators propose consolidated cyber-resilience guidance” repeats last week's story “UK regulators propose consolidated cyber resilience guidance”."
+  },
+  {
+   "check": "repeats",
+   "severity": "warning",
+   "where": "Top stories #5",
+   "message": "“FCA launches AI Observatory covering 200-plus financial organisations” repeats last week's story “FCA maps AI adoption across more than 200 financial organisations”."
+  },
+  {
+   "check": "repeats",
+   "severity": "warning",
+   "where": "Key number #1",
+   "message": "Key number “52% Cyber incidents above prior peak” was also a key number last week."
+  },
+  {
+   "check": "repeats",
+   "severity": "info",
+   "where": "Further reading #7",
+   "message": "“Pay.UK outlines evolution of Current Account Switch Service” was already in last week's edition."
+  },
+  {
+   "check": "facts",
+   "severity": "info",
+   "where": "Top stories #1",
+   "message": "Story figure: “2027” is not in the linked article, but is in another source article."
+  },
+  {
+   "check": "facts",
+   "severity": "info",
+   "where": "Top stories #4",
+   "message": "Story figure: “20022” is not in the linked article, but is in another source article."
+  },
+  {
+   "check": "ai",
+   "severity": "error",
+   "where": "Top stories #1",
+   "message": "Claim not supported by the source: The source confirms published consultation findings but does not support the modular architecture, 2027 blueprint, phased transition, FPS, Bacs or spring-blueprint claims."
+  },
+  {
+   "check": "ai",
+   "severity": "warning",
+   "where": "Top stories #3",
+   "message": "Partly supported: The source identifies a cyber-risk and resilience consultation but does not support the October incident statistics or the detailed supervisory expectations."
+  },
+  {
+   "check": "ai",
+   "severity": "warning",
+   "where": "Resilience #2",
+   "message": "Partly supported: The source supports increased third-party targeting but does not support the approximately 56% compromised-credentials figure."
+  },
+  {
+   "check": "ai",
+   "severity": "warning",
+   "where": "Key number #4",
+   "message": "Partly supported: The source supports the 62% increase but does not explicitly identify the comparison as the previous six-month period."
+  },
+  {
+   "check": "repeats",
+   "severity": "info",
+   "where": "Top stories #1",
+   "message": "Repeat carries a genuine update since last week."
+  },
+  {
+   "check": "repeats",
+   "severity": "warning",
+   "where": "Top stories #3",
+   "message": "Repeat adds nothing new since last week: "
+  },
+  {
+   "check": "repeats",
+   "severity": "warning",
+   "where": "Top stories #5",
+   "message": "Repeat adds nothing new since last week: "
+  }
+ ]
+}
