@@ -19,6 +19,7 @@ Curators: Liam Grimwood + Morgan Moloney (Manchester Payments Team).
 | File | Purpose |
 |------|---------|
 | `NewsBot.py` | Single-file application — all logic lives here |
+| `quality_check.py` | Post-run QA (report only): repeats vs last week's edition, fact check (links/figures/dates vs the model input, plus one AI claim check), structure and prompt-rule checks. Writes `QualityReports/QualityReport_<timestamp>.md/.json`; in Actions it also shows on the run page and is committed beside the newsletter |
 | `TEMPLATE.html` | HTML email template using `{{VARIABLE}}` placeholders — single source of truth for both outputs |
 | `requirements.txt` | Python dependencies for local install and GitHub Actions CI |
 | `.github/workflows/newsletter.yml` | GitHub Actions weekly schedule (Monday 07:00 UTC) |
@@ -33,6 +34,7 @@ Curators: Liam Grimwood + Morgan Moloney (Manchester Payments Team).
 - **`OPENAI_MODEL`** (line ~22): Currently `gpt-5.6-luna` (cheapest; enough once full-text enrichment is on). Change here to switch model, or set `NEWSBOT_MODEL=<model>` for a one-off run.
 - **Full-text enrichment** (`enrich_articles`, `FULLTEXT_*`): most RSS snippets are ~160 chars, so the top thin-snippet items (max 40, round-robin across sources) have their article body fetched. This is what gives the cheap model enough detail to be specific.
 - **Testing only** (a normal run always gathers fresh data and saves nothing extra): `NEWSBOT_SAVE_INPUT=1` saves the model input to `GeneratedInputs/` (git-ignored); `NEWSBOT_INPUT_FILE=<path>` replays a saved input for like-for-like model/prompt comparison.
+- **Quality check** (`quality_check.py`, step 4 of a run): never changes or blocks the newsletter. Status is PASS / REVIEW (warnings) / ATTENTION (errors). "Last week" = newest `PaymentsNewsReport_*.html` at least 5 days old in the New/Archived Actions folders or `GeneratedReports/`. `NEWSBOT_QA=0` skips it; `NEWSBOT_QA_LLM=0` skips only the extra AI call.
 - **`KEY_NUMBERS` `NOTE` field**: optional short context under a stat card (e.g. "Up 0.25 percentage points"); must come from the input.
 - **`ANTHROPIC_MODEL`** (line ~25): Currently `claude-sonnet-4-6`.
 - **`RSS_FEEDS`** (lines ~55–85): Dictionary of source name → RSS URL. Covers BoE, FCA, ECB, PYMNTS, Payments Dive, Electronic Payments International, UK Finance, Pay.UK, EMA, EPC, FT, Sky News, etc. Each organisation counts as one source (all BoE feeds = "Bank of England") for the prompt's per-organisation story caps.
