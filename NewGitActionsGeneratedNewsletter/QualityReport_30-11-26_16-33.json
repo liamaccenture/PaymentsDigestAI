@@ -1,0 +1,112 @@
+{
+ "edition": "PaymentsNewsReport_30-11-26_16-33.html",
+ "generated": "2026-11-30T16:33",
+ "status": "ATTENTION",
+ "repeats": {
+  "previous_edition": "PaymentsNewsReport_23-11-26_16-50.html",
+  "stories": 11,
+  "repeated": 2,
+  "pct": 18
+ },
+ "counts": {
+  "TOP_STORIES": 5,
+  "RESILIENCE": 3,
+  "MACRO": 3,
+  "KEY_NUMBERS": 4,
+  "QUICK_LINKS": 7,
+  "EVENTS": 3,
+  "TAKEAWAYS": 4
+ },
+ "ai_check": {
+  "model": "gpt-5.6-luna",
+  "input_tokens": 4225,
+  "output_tokens": 1129,
+  "cost_usd": 0.0021998
+ },
+ "findings": [
+  {
+   "check": "repeats",
+   "severity": "warning",
+   "where": "Top stories #1",
+   "message": "“Pay.UK backs modular architecture for future retail payments” repeats last week's story “Pay.UK publishes findings on future retail payments infrastructure”."
+  },
+  {
+   "check": "repeats",
+   "severity": "warning",
+   "where": "Resilience #1",
+   "message": "“UK regulators consult on cyber resilience and AI-related effective practices” repeats last week's story “UK regulators propose consolidated cyber resilience guidance”."
+  },
+  {
+   "check": "repeats",
+   "severity": "warning",
+   "where": "Key number #1",
+   "message": "Key number “52% Cyber incidents increase” was also a key number last week."
+  },
+  {
+   "check": "repeats",
+   "severity": "info",
+   "where": "Further reading #3",
+   "message": "“ECB expands acceptance of DLT-based assets as Eurosystem collateral” was already in last week's edition."
+  },
+  {
+   "check": "repeats",
+   "severity": "info",
+   "where": "Further reading #4",
+   "message": "“EBA examines stablecoins and publishes DORA reporting Q&amp;As” was already in last week's edition."
+  },
+  {
+   "check": "facts",
+   "severity": "info",
+   "where": "Top stories #1",
+   "message": "Story figure: “2027” is not in the linked article, but is in another source article."
+  },
+  {
+   "check": "facts",
+   "severity": "error",
+   "where": "Top stories #2",
+   "message": "Story links to https://www.electronicpaymentsinternational.com/news/truelayer-first-uk-agentic-bank-payment/, which is not in the source articles (possibly invented)."
+  },
+  {
+   "check": "facts",
+   "severity": "info",
+   "where": "Resilience #1",
+   "message": "Story figure: “52%” is not in the linked article, but is in another source article."
+  },
+  {
+   "check": "facts",
+   "severity": "info",
+   "where": "Resilience #1",
+   "message": "Story figure: “18” is not in the linked article, but is in another source article."
+  },
+  {
+   "check": "ai",
+   "severity": "warning",
+   "where": "Top stories #1",
+   "message": "Partly supported: The source confirms published design findings but does not support modular architecture, a spring 2027 blueprint, or resilience and phased transition as requirements."
+  },
+  {
+   "check": "ai",
+   "severity": "error",
+   "where": "Top stories #2",
+   "message": "Claim not supported by the source: No source was provided."
+  },
+  {
+   "check": "ai",
+   "severity": "warning",
+   "where": "Resilience #1",
+   "message": "Partly supported: The source identifies proposed cyber-risk and resilience guidance but does not support the October incident statistic, AI-related practices, or third-party dependence claims."
+  },
+  {
+   "check": "repeats",
+   "severity": "info",
+   "where": "Top stories #1",
+   "message": "Repeat carries a genuine update since last week."
+  },
+  {
+   "check": "repeats",
+   "severity": "warning",
+   "where": "Resilience #1",
+   "message": "Repeat adds nothing new since last week: "
+  }
+ ]
+}
