@@ -1501,7 +1501,7 @@ if __name__ == "__main__":
             f"   Open the browser file to check layout; use the email file for sending."
         )
 
-        # Step 4: Quality check — repeats from last week, fact check, structure. Report only: it never
+        # Step 4: Quality check — repeats vs previous edition, fact check, structure. Report only: it never
         # changes or blocks the newsletter. NEWSBOT_QA=0 skips it; NEWSBOT_QA_LLM=0 skips just the AI call.
         if os.environ.get("NEWSBOT_QA") != "0":
             print("\n" + "=" * 70)

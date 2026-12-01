@@ -33,7 +33,7 @@ COUNT_LIMITS = {
 }
 REQUIRED_BLOCKS = ["FOCUS", "KEY_NUMBERS", "TOP_STORIES", "RESILIENCE", "MACRO", "EVENTS", "TAKEAWAYS", "QUICK_LINKS"]
 STORY_WORD_LIMITS = {"HEAD": 12, "WHY": 18, "TAKE": 18, "CONSULT": 18}
-MIN_GAP_DAYS = 5          # previous edition = newest one at least this old (skips same-day re-runs)
+MIN_GAP_DAYS = 12         # previous edition = newest one at least this old: the newsletter sends fortnightly, so skip unsent in-between weekly runs
 TITLE_MATCH = 0.6         # headline word-overlap that counts as the same story
 SEVERITY_ORDER = {"error": 0, "warning": 1, "info": 2}
 _STOP = set("the a an of for to in on and as at by with from into across its is are be uk eu new says".split())
@@ -225,19 +225,19 @@ def check_repeats(rep, cur, prev, prev_name):
         if p:
             repeated.append({"current": s, "previous": p})
             rep.add("repeats", "warning", s["_where"],
-                    f"“{s.get('HEAD', '')}” repeats last week's story “{p['title']}”.")
+                    f"“{s.get('HEAD', '')}” repeats the previous edition's story “{p['title']}”.")
         elif norm_url(s.get("URL", "")) in prev_any_urls:
             rep.add("repeats", "info", s["_where"],
-                    f"“{s.get('HEAD', '')}” links an article that was in last week's key numbers or further reading.")
+                    f"“{s.get('HEAD', '')}” links an article that was in the previous edition's key numbers or further reading.")
     for k in cur["keynums"]:
         val = k.get("VAL", "")
         same_fig = [p for p in prev["keynums"] if val and p["text"].startswith(val + " ")]
         if same_fig or norm_url(k.get("URL", "")) in {norm_url(p["url"]) for p in prev["keynums"]}:
-            rep.add("repeats", "warning", k["_where"], f"Key number “{val} {k.get('LABEL', '')}” was also a key number last week.")
+            rep.add("repeats", "warning", k["_where"], f"Key number “{val} {k.get('LABEL', '')}” was also a key number in the previous edition.")
     for l in cur["links"]:
         nu = norm_url(l["url"])
         if nu in prev_any_urls or any(same_title(l["title"], s["title"]) for s in prev["stories"]):
-            rep.add("repeats", "info", l["_where"], f"“{l['title']}” was already in last week's edition.")
+            rep.add("repeats", "info", l["_where"], f"“{l['title']}” was already in the previous edition.")
     total = len(cur["stories"])
     rep.repeat_summary = {"previous_edition": prev_name, "stories": total, "repeated": len(repeated),
                           "pct": round(100 * len(repeated) / total) if total else 0}
@@ -378,7 +378,7 @@ AI_SYSTEM = ("You are a meticulous fact-checker for a payments industry newslett
 def build_ai_prompt(cur, src, repeated):
     def source(url):
         a = src["articles"].get(norm_url(url or ""))
-        return f"{a['title']}\n{a['summary'][:1800]}" if a else "SOURCE NOT FOUND IN INPUT"
+        return f"{a['title']}\n{a['summary'][:4000]}" if a else "SOURCE NOT FOUND IN INPUT"
     items = []
     for i, s in enumerate(cur["stories"], 1):
         claim = "\n".join(f"{k}: {s[k]}" for k in ("HEAD", "WHY", "TAKE", "CONSULT", "SCHEME", "GEO") if s.get(k))
@@ -395,8 +395,8 @@ def build_ai_prompt(cur, src, repeated):
         "- S and K items: is every factual claim (who, what, numbers, dates, scale, status such as 'final' vs "
         "'proposed') supported by its SOURCE? Opinion and implications ('why it matters', consulting angles) are "
         "fine if they follow reasonably from the source. Verdict: supported | partly | unsupported.\n"
-        "- R items: the same story ran last week. Does THIS WEEK report a genuine new development (new "
-        "decision, figure, date or stage) or rehash last week? Verdict: update | rehash.\n"
+        "- R items: the same story ran in the previous edition. Does THIS EDITION report a genuine new development (new "
+        "decision, figure, date or stage) or rehash the previous edition? Verdict: update | rehash.\n"
         'Reply as {"items":[{"id":"S1","verdict":"...","issue":"one short sentence, empty if supported/update"}]}\n\n'
         + "\n\n".join(items)
     )
@@ -427,14 +427,14 @@ def check_ai(rep, cur, src, repeated, call_llm):
         elif v == "partly":
             rep.add("ai", "warning", loc, f"Partly supported: {issue}")
         elif v == "rehash":
-            rep.add("repeats", "warning", loc, f"Repeat adds nothing new since last week: {issue}")
+            rep.add("repeats", "warning", loc, f"Repeat adds nothing new since the previous edition: {issue}")
         elif v == "update":
-            rep.add("repeats", "info", loc, "Repeat carries a genuine update since last week." + (f" {issue}" if issue else ""))
+            rep.add("repeats", "info", loc, "Repeat carries a genuine update since the previous edition." + (f" {issue}" if issue else ""))
 
 
 # ── report output ───────────────────────────────────────────────────────────────────────
 
-CHECK_NAMES = {"repeats": "Repeats from last week", "facts": "Fact check (rules)", "ai": "Fact check (AI)", "structure": "Quality & structure"}
+CHECK_NAMES = {"repeats": "Repeats from previous edition", "facts": "Fact check (rules)", "ai": "Fact check (AI)", "structure": "Quality & structure"}
 
 
 def status_of(findings):
