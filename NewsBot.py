@@ -996,6 +996,14 @@ NEWSLETTER_PROMPT = """
     migration" and not "updates". Prefer concrete nouns, numbers, dates, named schemes and affected participants over
     vague verbs. If the input does not support a claim about scale, do not invent one, but never understate what it does say.
 
+    GROUNDING AND LINKS (CRITICAL): every claim in a story's WHY, TAKE and CONSULT lines must be stated in the article
+    its URL points to. Do not name specific schemes, systems or participants (e.g. FPS, Bacs, CHAPS), implementation
+    dates or mechanisms that the article does not itself mention, even if they are the obvious implication; keep the
+    implication general ("UK retail payment rails") unless the text names them. CONSULT is the one place for inference,
+    and it must stay general too. Link each story and key number to the article that actually contains its main figure or
+    fact (e.g. a statistic announced in a press release links to the press release, not to a related consultation
+    paper); if the supporting facts sit in two articles, use the one with the headline fact and keep the other facts out.
+
     RECENCY: today is {TODAY}. Use only items published in the last {MAX_AGE_DAYS} days and ignore anything older, however relevant.
     Within that window prioritise by payments relevance first, then recency.
 
