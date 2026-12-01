@@ -1,0 +1,76 @@
+{
+ "edition": "PaymentsNewsReport_01-12-26_16-07.html",
+ "generated": "2026-12-01T16:07",
+ "status": "ATTENTION",
+ "repeats": {
+  "previous_edition": "PaymentsNewsReport_16-11-26_14-18.html",
+  "stories": 10,
+  "repeated": 0,
+  "pct": 0
+ },
+ "counts": {
+  "TOP_STORIES": 5,
+  "RESILIENCE": 3,
+  "MACRO": 2,
+  "KEY_NUMBERS": 4,
+  "QUICK_LINKS": 8,
+  "EVENTS": 4,
+  "TAKEAWAYS": 4
+ },
+ "ai_check": {
+  "model": "gpt-5.6-luna",
+  "input_tokens": 7193,
+  "output_tokens": 695,
+  "cost_usd": 0.0022726
+ },
+ "findings": [
+  {
+   "check": "facts",
+   "severity": "info",
+   "where": "Top stories #2",
+   "message": "Story figure: “2027” is not in the linked article, but is in another source article."
+  },
+  {
+   "check": "facts",
+   "severity": "info",
+   "where": "Resilience #1",
+   "message": "Story figure: “52%” is not in the linked article, but is in another source article."
+  },
+  {
+   "check": "facts",
+   "severity": "info",
+   "where": "Resilience #1",
+   "message": "Story figure: “18” is not in the linked article, but is in another source article."
+  },
+  {
+   "check": "facts",
+   "severity": "error",
+   "where": "Further reading #6",
+   "message": "Further-reading link links to https://www.electronicpaymentsinternational.com/news/fmpay-opens-in-malta-and-extends-its-acquiring-model-to-businesses-across-europe/, which is not in the source articles (possibly invented)."
+  },
+  {
+   "check": "structure",
+   "severity": "warning",
+   "where": "Market & macro #2",
+   "message": "Same article as Top stories #5."
+  },
+  {
+   "check": "ai",
+   "severity": "error",
+   "where": "Top stories #2",
+   "message": "Claim not supported by the source: The source only says that RPIB published consultation findings and does not mention modular architecture, phased transition or a spring 2027 blueprint."
+  },
+  {
+   "check": "ai",
+   "severity": "error",
+   "where": "Resilience #1",
+   "message": "Claim not supported by the source: The source provides only the consultation title and does not support the incident statistics or guidance details."
+  },
+  {
+   "check": "ai",
+   "severity": "warning",
+   "where": "Key number #2",
+   "message": "Partly supported: The source says BioCatch collects more than 3,000 anonymized data points and analyzes thousands of signals, but does not state that more than 3,000 signals are analyzed."
+  }
+ ]
+}
