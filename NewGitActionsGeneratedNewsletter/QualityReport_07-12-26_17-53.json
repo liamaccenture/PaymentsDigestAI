@@ -1,0 +1,64 @@
+{
+ "edition": "PaymentsNewsReport_07-12-26_17-53.html",
+ "generated": "2026-12-07T17:53",
+ "status": "REVIEW",
+ "repeats": {
+  "previous_edition": "PaymentsNewsReport_30-11-26_17-46.html",
+  "stories": 9,
+  "repeated": 1,
+  "pct": 11
+ },
+ "counts": {
+  "TOP_STORIES": 4,
+  "RESILIENCE": 3,
+  "MACRO": 2,
+  "KEY_NUMBERS": 4,
+  "QUICK_LINKS": 7,
+  "EVENTS": 4,
+  "TAKEAWAYS": 4
+ },
+ "ai_check": {
+  "model": "gpt-5.6-luna",
+  "input_tokens": 4579,
+  "output_tokens": 795,
+  "cost_usd": 0.0018698
+ },
+ "findings": [
+  {
+   "check": "repeats",
+   "severity": "warning",
+   "where": "Top stories #4",
+   "message": "“Pay.UK backs modular retail-payments architecture ahead of 2027 blueprint” repeats last week's story “Pay.UK backs modular retail-payments architecture ahead of 2027 blueprint”."
+  },
+  {
+   "check": "repeats",
+   "severity": "info",
+   "where": "Further reading #2",
+   "message": "“Sweden to join T2” was already in last week's edition."
+  },
+  {
+   "check": "repeats",
+   "severity": "info",
+   "where": "Further reading #3",
+   "message": "“EPC Verification of Payee scheme adherence pack” was already in last week's edition."
+  },
+  {
+   "check": "repeats",
+   "severity": "info",
+   "where": "Further reading #4",
+   "message": "“EPC SEPA Instant Credit Transfer adherence pack” was already in last week's edition."
+  },
+  {
+   "check": "ai",
+   "severity": "warning",
+   "where": "Market & macro #1",
+   "message": "Partly supported: The source supports Thunes’ cross-border payments reach and Januar’s digital-asset infrastructure, but does not explicitly support the claim about institutional connectivity."
+  },
+  {
+   "check": "repeats",
+   "severity": "warning",
+   "where": "Top stories #4",
+   "message": "Repeat adds nothing new since last week: "
+  }
+ ]
+}
