@@ -1,0 +1,136 @@
+{
+ "edition": "PaymentsNewsReport_14-12-26_23-54.html",
+ "generated": "2026-12-14T23:54",
+ "status": "ATTENTION",
+ "repeats": {
+  "previous_edition": "PaymentsNewsReport_07-12-26_17-53.html",
+  "stories": 9,
+  "repeated": 2,
+  "pct": 22
+ },
+ "counts": {
+  "TOP_STORIES": 4,
+  "RESILIENCE": 3,
+  "MACRO": 2,
+  "KEY_NUMBERS": 4,
+  "QUICK_LINKS": 7,
+  "EVENTS": 3,
+  "TAKEAWAYS": 4
+ },
+ "ai_check": {
+  "model": "gpt-5.6-luna",
+  "input_tokens": 3848,
+  "output_tokens": 410,
+  "cost_usd": 0.0012615999999999999
+ },
+ "findings": [
+  {
+   "check": "repeats",
+   "severity": "warning",
+   "where": "Top stories #1",
+   "message": "“” repeats last week's story “UK regulators map 18 initiatives towards tokenised-market settlement”."
+  },
+  {
+   "check": "repeats",
+   "severity": "warning",
+   "where": "Top stories #2",
+   "message": "“” repeats last week's story “ECB prepares digital euro pilot with 36 PSPs and 19 central banks”."
+  },
+  {
+   "check": "repeats",
+   "severity": "warning",
+   "where": "Key number #1",
+   "message": "Key number “£33bn Potential annual GDP uplift” was also a key number last week."
+  },
+  {
+   "check": "repeats",
+   "severity": "warning",
+   "where": "Key number #2",
+   "message": "Key number “18 Roadmap initiatives” was also a key number last week."
+  },
+  {
+   "check": "repeats",
+   "severity": "warning",
+   "where": "Key number #3",
+   "message": "Key number “36 PSPs in digital-euro pilot” was also a key number last week."
+  },
+  {
+   "check": "repeats",
+   "severity": "warning",
+   "where": "Key number #4",
+   "message": "Key number “2028 Tokenised activity integration” was also a key number last week."
+  },
+  {
+   "check": "repeats",
+   "severity": "info",
+   "where": "Further reading #2",
+   "message": "“EBA flags rapid stablecoin growth and market concentration” was already in last week's edition."
+  },
+  {
+   "check": "structure",
+   "severity": "error",
+   "where": "Top stories #1",
+   "message": "Story is missing HEAD, WHY, TAKE."
+  },
+  {
+   "check": "structure",
+   "severity": "error",
+   "where": "Top stories #2",
+   "message": "Story is missing HEAD, WHY, TAKE."
+  },
+  {
+   "check": "structure",
+   "severity": "error",
+   "where": "Top stories #3",
+   "message": "Story is missing HEAD, WHY, TAKE."
+  },
+  {
+   "check": "structure",
+   "severity": "error",
+   "where": "Top stories #4",
+   "message": "Story is missing HEAD, WHY, TAKE."
+  },
+  {
+   "check": "structure",
+   "severity": "error",
+   "where": "Resilience #1",
+   "message": "Story is missing HEAD, WHY, TAKE."
+  },
+  {
+   "check": "structure",
+   "severity": "error",
+   "where": "Resilience #2",
+   "message": "Story is missing HEAD, WHY, TAKE."
+  },
+  {
+   "check": "structure",
+   "severity": "error",
+   "where": "Resilience #3",
+   "message": "Story is missing HEAD, WHY, TAKE."
+  },
+  {
+   "check": "structure",
+   "severity": "error",
+   "where": "Market & macro #1",
+   "message": "Story is missing HEAD, WHY, TAKE."
+  },
+  {
+   "check": "structure",
+   "severity": "error",
+   "where": "Market & macro #2",
+   "message": "Story is missing HEAD, WHY, TAKE."
+  },
+  {
+   "check": "repeats",
+   "severity": "warning",
+   "where": "Top stories #1",
+   "message": "Repeat adds nothing new since last week: This week contains no new report or development."
+  },
+  {
+   "check": "repeats",
+   "severity": "warning",
+   "where": "Top stories #2",
+   "message": "Repeat adds nothing new since last week: This week contains no new report or development."
+  }
+ ]
+}
