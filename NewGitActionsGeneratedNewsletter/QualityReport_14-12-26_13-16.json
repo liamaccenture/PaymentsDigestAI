@@ -1,0 +1,82 @@
+{
+ "edition": "PaymentsNewsReport_14-12-26_13-16.html",
+ "generated": "2026-12-14T13:16",
+ "status": "REVIEW",
+ "repeats": {
+  "previous_edition": "PaymentsNewsReport_07-12-26_17-53.html",
+  "stories": 11,
+  "repeated": 2,
+  "pct": 18
+ },
+ "counts": {
+  "TOP_STORIES": 5,
+  "RESILIENCE": 3,
+  "MACRO": 3,
+  "KEY_NUMBERS": 4,
+  "QUICK_LINKS": 8,
+  "EVENTS": 4,
+  "TAKEAWAYS": 4
+ },
+ "ai_check": {
+  "model": "gpt-5.6-luna",
+  "input_tokens": 5244,
+  "output_tokens": 1227,
+  "cost_usd": 0.0025212000000000004
+ },
+ "findings": [
+  {
+   "check": "repeats",
+   "severity": "warning",
+   "where": "Top stories #2",
+   "message": "“UK regulators map tokenised securities to central-bank money by 2028” repeats last week's story “UK regulators map 18 initiatives towards tokenised-market settlement”."
+  },
+  {
+   "check": "repeats",
+   "severity": "warning",
+   "where": "Top stories #3",
+   "message": "“ECB prepares digital-euro pilot across 19 national central banks” repeats last week's story “ECB prepares digital euro pilot with 36 PSPs and 19 central banks”."
+  },
+  {
+   "check": "repeats",
+   "severity": "warning",
+   "where": "Key number #1",
+   "message": "Key number “£33bn Potential annual GDP impact” was also a key number last week."
+  },
+  {
+   "check": "repeats",
+   "severity": "warning",
+   "where": "Key number #2",
+   "message": "Key number “18 Tokenisation roadmap initiatives” was also a key number last week."
+  },
+  {
+   "check": "repeats",
+   "severity": "warning",
+   "where": "Key number #3",
+   "message": "Key number “36 Payment providers in digital-euro pilot” was also a key number last week."
+  },
+  {
+   "check": "repeats",
+   "severity": "info",
+   "where": "Further reading #2",
+   "message": "“Verification of Payee adherence pack” was already in last week's edition."
+  },
+  {
+   "check": "ai",
+   "severity": "warning",
+   "where": "Resilience #3",
+   "message": "Partly supported: The source excerpt does not support the specific claim that 85% of supervised banks use generative AI."
+  },
+  {
+   "check": "repeats",
+   "severity": "warning",
+   "where": "Top stories #2",
+   "message": "Repeat adds nothing new since last week: This week mainly restates last week’s 18-initiative roadmap, settlement integration and pre-2028 milestones without a genuinely new development."
+  },
+  {
+   "check": "repeats",
+   "severity": "warning",
+   "where": "Top stories #3",
+   "message": "Repeat adds nothing new since last week: This week repeats the same 2027 pilot, 19 central banks and 36 providers already reported last week."
+  }
+ ]
+}
